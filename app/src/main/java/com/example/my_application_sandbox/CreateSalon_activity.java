@@ -116,6 +116,7 @@ public class CreateSalon_activity extends AppCompatActivity {
         SalonRepository.createSalon(me, name, checkPrivate.isChecked(),
                 new SalonRepository.Callback<SalonRepository.Salon>() {
                     @Override public void onSuccess(SalonRepository.Salon salon) {
+                        // Envoi des notifications d'invitation aux amis sélectionnés si le salon s'est créé
                         if (!invited.isEmpty()) {
                             AppNotification invite = AppNotification.create(
                                     AppNotification.SALON_INVITE, me, salon.getId());

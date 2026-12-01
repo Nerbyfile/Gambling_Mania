@@ -23,7 +23,7 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.Holder> {
     private final List<ChatMessage> messages = new ArrayList<>();
     private final DateFormat timeFormat = DateFormat.getTimeInstance(DateFormat.SHORT);
 
-    public void submit(List<ChatMessage> list) {
+    public void submit(List<ChatMessage> list) { //Refresh a chaque reception / envoie de message
         messages.clear();
         messages.addAll(list);
         notifyDataSetChanged();
@@ -36,18 +36,22 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.Holder> {
         return new Holder(v);
     }
 
+    //Récuperation des informations pour l'affichage
     @Override
     public void onBindViewHolder(@NonNull Holder h, int position) {
         ChatMessage m = messages.get(position);
         String myId = Player.current().getId();
         boolean mine = myId != null && myId.equals(m.getSenderId());
 
+        // Pseudo et couleur du joueur
         String name = m.getSenderName() != null ? m.getSenderName() : "Joueur";
         h.name.setText(mine ? name + " (toi)" : name);
         h.name.setTextColor(ChatSession.colorOf(m.getSenderId(), m.getColor()));
+        // Contenu et heure
         h.text.setText(m.getText());
         h.time.setText(timeFormat.format(new Date(m.timeMillis())));
 
+        // Alignement et style de la bulle selon l'expéditeur
         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) h.bubble.getLayoutParams();
         lp.gravity = mine ? Gravity.END : Gravity.START;
         h.bubble.setLayoutParams(lp);
